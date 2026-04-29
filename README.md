@@ -80,3 +80,20 @@ npx --yes serve .
 ```
 
 원하는 포트로 접속해 확인합니다.
+
+## GitHub에 새 저장소로 올리기
+
+1. [GitHub CLI](https://cli.github.com/) 설치 후 한 번만 로그인합니다.
+
+```bash
+gh auth login
+```
+
+2. 프로젝트 루트에서 아래 중 하나를 실행합니다.
+
+```powershell
+# 비공개 저장소면 -Private 추가
+pwsh -File .\tools\setup-github-remote.ps1 -RepoName "원하는-저장소-이름"
+```
+
+원격만 이미 있는 경우: `git remote add origin https://github.com/<계정>/<저장소>.git` 후 `git push -u origin main`.
